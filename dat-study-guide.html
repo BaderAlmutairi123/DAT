@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAT Study Guide - Chapter Summaries</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav-sections {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            overflow-x: auto;
+        }
+
+        .nav-sections button {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #495057;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-sections button:hover {
+            background: #e9ecef;
+        }
+
+        .nav-sections button.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            display: flex;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+            overflow-y: auto;
+            max-height: calc(100vh - 300px);
+        }
+
+        .chapter-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chapter-item:hover {
+            background: #e9ecef;
+        }
+
+        .chapter-item.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .chapter-item.pending {
+            opacity: 0.5;
+            font-style: italic;
+        }
+
+        .chapter-number {
+            font-weight: bold;
+            font-size: 0.9em;
+            color: #667eea;
+        }
+
+        .chapter-item.active .chapter-number {
+            color: white;
+        }
+
+        .chapter-title {
+            margin-top: 5px;
+            font-size: 0.95em;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            max-height: calc(100vh - 300px);
+        }
+
+        .chapter-display h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .chapter-display h3 {
+            color: #495057;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+
+        .chapter-display h4 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .chapter-display p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+
+        .chapter-display ul, .chapter-display ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .chapter-display li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .pending-notice {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            color: #856404;
+        }
+
+        .key-points {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .key-points h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                max-height: 300px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🦷 DAT Study Guide</h1>
+            <p>Comprehensive Chapter Summaries for Dental Admissions Test Preparation</p>
+        </div>
+
+        <div class="nav-sections" id="sectionNav">
+            <button onclick="filterSection('all')" class="active">All Sections</button>
+            <button onclick="filterSection(1)">I: DAT Strategies</button>
+            <button onclick="filterSection(2)">II: Biology</button>
+            <button onclick="filterSection(3)">III: General Chemistry</button>
+            <button onclick="filterSection(4)">IV: Organic Chemistry</button>
+            <button onclick="filterSection(5)">V: Reading Comp</button>
+            <button onclick="filterSection(6)">VI: Quantitative</button>
+            <button onclick="filterSection(7)">VII: Perceptual Ability</button>
+        </div>
+
+        <div class="content">
+            <div class="sidebar" id="chapterList"></div>
+            <div class="main-content" id="mainContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const chapters = [
+            // Section I: DAT Strategies
+            {
+                section: 1,
+                sectionName: "DAT Strategies",
+                number: 1,
+                title: "Introduction to the DAT",
+                available: true,
+                summary: `
+                    <h2>Chapter 1: Introduction to the DAT</h2>
+                    
+                    <h3>Overview</h3>
+                    <p>The Dental Admissions Test (DAT) is a comprehensive exam administered by the American Dental Association (ADA) through Prometric Test Centers. It's a crucial component of dental school applications in the United States and Canada, designed to assess your readiness for dental school through critical thinking, reasoning, and problem-solving skills.</p>
+
+                    <h3>The Computer-Based Test</h3>
+                    <p><strong>Registration:</strong> To register for the DAT, you need a DENTPIN (dental personal identifier) from ada.org/dentpin. After obtaining your DENTPIN, submit an electronic application at ada.org using a credit card.</p>
+                    
+                    <p><strong>Scheduling:</strong> Contact Prometric (prometric.com) after your application is processed. Register several weeks in advance to secure your preferred date, time, and location.</p>
+                    
+                    <p><strong>Test Day Requirements:</strong></p>
+                    <ul>
+                        <li>Admission ticket (emailed confirmation)</li>
+                        <li>Two forms of valid, unexpired ID with signature</li>
+                        <li>One ID must be government-issued with photo (driver's license, passport, state ID, military ID)</li>
+                        <li>Names on IDs must match admission ticket exactly</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4>🕐 Test Format & Timing</h4>
+                        <ul>
+                            <li><strong>Duration:</strong> Approximately 5 hours (280 questions + breaks)</li>
+                            <li><strong>Break:</strong> One mandatory 15-minute rest break at mid-test</li>
+                            <li><strong>Timer:</strong> On-screen countdown timer tracks your time</li>
+                            <li><strong>Sections:</strong> Four timed sections that run automatically</li>
+                            <li><strong>Tools Provided:</strong> Noteboard and marker for notes/calculations</li>
+                        </ul>
+                    </div>
+
+                    <h3>Test Content</h3>
+                    <p>The DAT consists of four sections testing different skill areas:</p>
+
+                    <h4>1. Survey of Natural Sciences (90 minutes)</h4>
+                    <p>100 multiple-choice questions covering:</p>
+                    <ul>
+                        <li><strong>Biology (40%):</strong> Cell & Molecular Biology, Anatomy & Physiology, Genetics, Diversity of Life, Evolution, Ecology, Behavior</li>
+                        <li><strong>General Chemistry (30%):</strong> Stoichiometry, States of Matter, Solutions, Acids/Bases, Chemical Reactions, Thermochemistry, Kinetics, Equilibrium</li>
+                        <li><strong>Organic Chemistry (30%):</strong> Mechanisms, Nomenclature, Reactions, Stereochemistry, Aromatics, Properties of Molecules</li>
+                    </ul>
+
+                    <h4>2. Perceptual Ability (60 minutes)</h4>
+                    <p>90 questions testing 3D visualization and mental manipulation:</p>
+                    <ul>
+                        <li>Keyholes (Apertures)</li>
+                        <li>Top-Front-End (View Recognition)</li>
+                        <li>Angle Ranking</li>
+                        <li>Hole Punching (Paper Folding)</li>
+                        <li>Cube Counting</li>
+                        <li>Pattern Folding (3D Form Development)</li>
+                    </ul>
+
+                    <h4>3. Reading Comprehension (60 minutes)</h4>
+                    <p>50 questions based on three scientific passages (16-17 questions each). Tests your ability to comprehend, analyze, and interpret reading passages on scientific topics.</p>
+
+                    <h4>4. Quantitative Reasoning (45 minutes)</h4>
+                    <p>40 questions covering:</p>
+                    <ul>
+                        <li>Algebra (22.5%)</li>
+                        <li>Numerical Calculations (15%)</li>
+                        <li>Conversions (7.5%)</li>
+                        <li>Probability & Statistics (10%)</li>
+                        <li>Geometry (10%)</li>
+                        <li>Trigonometry (10%)</li>
+                        <li>Word Problems (25%)</li>
+                    </ul>
+
+                    <h3>Scoring</h3>
+                    <p><strong>Scale:</strong> 1-30 for each section</p>
+                    <p><strong>Raw Score:</strong> Number of correct answers (no penalty for wrong answers)</p>
+                    <p><strong>Scaled Score:</strong> Raw scores converted to 1-30 scale for comparison</p>
+                    <p><strong>Composite Score:</strong> Overall scaled score factoring all sections</p>
+                    <p><strong>Percentile:</strong> Shows how you rank compared to other test-takers</p>
+
+                    <div class="key-points">
+                        <h4>📊 What's a Good Score?</h4>
+                        <p><strong>Average:</strong> Approximately 17 per section (50th percentile)</p>
+                        <p><strong>Competitive:</strong> Above 50th percentile</p>
+                        <p><strong>Highly Competitive:</strong> Above 70th percentile</p>
+                        <p><em>Important:</em> Score expectations vary by school. Check individual dental school requirements. Most schools prefer evenly distributed scores across sections rather than high performance in one area offset by very low performance in another.</p>
+                    </div>
+
+                    <h3>What the DAT Really Tests</h3>
+                    
+                    <h4>The Myth</h4>
+                    <p>Many students believe: "The DAT covers two years of science I had to take in school: biology, chemistry, and basic organic chemistry, plus math and something to do with perceptual ability. The important stuff is the science, though. After all, we're going to be dentists."</p>
+
+                    <h4>The Reality (The Zen of DAT)</h4>
+                    <p>The DAT is a <strong>critical thinking test</strong>, not just a science test. Dental schools have shifted from information-heavy curricula to concept-based learning that emphasizes:</p>
+                    <ul>
+                        <li>Problem solving</li>
+                        <li>Holistic thinking</li>
+                        <li>Cross-disciplinary study</li>
+                    </ul>
+
+                    <p>The DAT measures your <strong>intellectual potential</strong> - how skillfully you:</p>
+                    <ul>
+                        <li>Annex new territory into your mental boundaries</li>
+                        <li>Build connections between ideas</li>
+                        <li>Solve problems confidently and creatively</li>
+                    </ul>
+
+                    <p><strong>Key Insight:</strong> Test makers aren't just testing your knowledge of science and math. They're testing higher-order thinking skills: analytical reasoning, abstract thinking, and problem-solving. Every section tests essentially the same theme - the DAT is not just about what you know; it's about how you think.</p>
+
+                    <h3>The DAT Mindset</h3>
+                    <p>To succeed on the DAT, adopt these principles:</p>
+
+                    <h4>1. Test Awareness</h4>
+                    <p>The DAT is unique in content and scoring. Unlike typical school exams where wrong answers hurt your grade, the DAT has no penalty for incorrect answers. Fill in every question! Wrong answers won't reduce your score, but unanswered questions will.</p>
+
+                    <h4>2. Stamina</h4>
+                    <p>The DAT is an endurance test - nearly 5 hours of intense mental work. Quantitative Reasoning is particularly demanding. Prepare by:</p>
+                    <ul>
+                        <li>Taking full-length practice tests</li>
+                        <li>Completing all four sections in the weeks before your exam</li>
+                        <li>Building comfort with the computer-based format</li>
+                    </ul>
+
+                    <h4>3. Confidence</h4>
+                    <p>Confidence feeds on itself, leading to quick, sure answers and well-being. Self-doubt leads to timing difficulties and downward spirals. Build confidence through preparation and the right mindset.</p>
+
+                    <h4>4. The Right Attitude</h4>
+                    <p>Students who approach the DAT as an opportunity to demonstrate their skills perform better than those who see it as an obstacle. Key attitudes:</p>
+                    <ul>
+                        <li>View the DAT as a challenge, not an obsession</li>
+                        <li>See it as important but not life-determining</li>
+                        <li>Have fun with the test - learning these skills will benefit you in dental school and beyond</li>
+                        <li>Remember you're more prepared than most people (you're training with Kaplan!)</li>
+                        <li>Get in shape - mental and physical preparation matter</li>
+                    </ul>
+
+                    <h4>Key Test-Taking Principles</h4>
+                    <ul>
+                        <li>Read actively and critically</li>
+                        <li>Translate prose into your own words</li>
+                        <li>Save tough questions for last</li>
+                        <li>Know the test inside and out</li>
+                        <li>Do DAT-style problems after reviewing content</li>
+                        <li>Build confidence over time</li>
+                        <li>Complete full-length practice tests</li>
+                        <li>Learn from mistakes</li>
+                        <li>Stick with proven methods</li>
+                        <li>View the DAT as a challenge and first step in your new career</li>
+                    </ul>
+                `
+            },
+            {
+                section: 1,
+                sectionName: "DAT Strategies",
+                number: 2,
+                title: "Studying Effectively",
+                available: true,
+                summary: `
+                    <h2>Chapter 2: Studying Effectively</h2>
+                    
+                    <h3>Overview</h3>
+                    <p>The first year of dental school is an intense, fast-paced experience that requires excellent time-management skills. The DAT, designed to predict first-year success, demands similar time-intensive preparation. Having a solid study plan and sticking to it are essential for building the confidence and structure needed to succeed.</p>
+
+                    <h3>Creating a Study Plan</h3>
+                    
+                    <h4>Setting Up Your Calendar</h4>
+                    <p>Choose a calendar system that works for you:</p>
+                    <ul>
+                        <li>Physical planner from office store</li>
+                        <li>Printed free calendar from internet</li>
+                        <li>Built-in calendar/app on smart devices</li>
+                        <li>Interactive online calendar</li>
+                    </ul>
+                    <p><em>Pick the option you'll see and use consistently.</em></p>
+
+                    <h4>Building Your Schedule</h4>
+                    <ol>
+                        <li><strong>Add professional obligations:</strong> class sessions, work shifts, meetings</li>
+                        <li><strong>Add personal obligations:</strong> appointments, lunch dates, family time, other hobbies</li>
+                        <li><strong>Schedule social activities in advance:</strong> Planning family dinners or movie nights helps loved ones cope with your busy schedule and helps you maintain work-life balance</li>
+                        <li><strong>Add study blocks around obligations:</strong> Keep study schedule as consistent as possible across days and weeks</li>
+                    </ol>
+
+                    <p><strong>Tip:</strong> Study at the same time of day as your official test when possible - this is ideal for promoting best recall.</p>
+
+                    <h4>Practice Test Schedule</h4>
+                    <ul>
+                        <li>Add full-length practice tests to your calendar early in preparation</li>
+                        <li>Save remaining tests until you've reviewed all content and feel confident</li>
+                        <li>For each scheduled test, set aside 5 hours for taking it + 5 hours the next day for thorough review</li>
+                        <li>Aim to finish practice tests and most studying one week before Test Day</li>
+                        <li>Use final week for brief review of what you already know</li>
+                    </ul>
+
+                    <h3>Study Blocks: The Foundation of Effective Study</h3>
+
+                    <h4>Optimal Study Duration</h4>
+                    <p><strong>Recommended:</strong> No longer than 3 hours in one sitting</p>
+                    
+                    <p><strong>Why?</strong></p>
+                    <ul>
+                        <li>Builds stamina for 5-hour Test Day without overwhelming you</li>
+                        <li>Allows brain time to consolidate new memories</li>
+                        <li>Spacing study over longer periods improves Test Day recall</li>
+                        <li>3 hours is ideal: long enough to build stamina but not so long you become overwhelmed</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4>⏰ The 10-Minute Break Rule</h4>
+                        <p>Within 3-hour blocks, take 10-minute breaks every hour:</p>
+                        <ul>
+                            <li>Get up from seat</li>
+                            <li>Do quick stretches</li>
+                            <li>Get a snack and drink</li>
+                            <li>Clear your mind</li>
+                        </ul>
+                        <p><strong>Why this works:</strong> Research shows mentally-taxing activities take ~10 minutes to fully engage. If you check email, social media, or talk with roommates every 10 minutes, you'll never be completely engaged and won't use your time effectively.</p>
+                    </div>
+
+                    <h4>Study Frequency Options</h4>
+                    <p><strong>Option 1:</strong> Study for 3 hours/day, 5 days/week, for 3 months<br>
+                    <em>(Include significant break in middle, e.g., two-hour break for lunch with friends)</em></p>
+
+                    <p><strong>Option 2:</strong> Study for longer periods if you don't have as much time each week</p>
+
+                    <p><strong>Option 3:</strong> Study 6 days/week (avoid studying every day!)</p>
+
+                    <p><strong>Total recommended study time:</strong> 200-250 hours before Test Day</p>
+
+                    <h4>Chapter-Based Study Approach</h4>
+                    <p>One effective method: Complete at least one chapter per day</p>
+                    <ul>
+                        <li>Chapter length varies considerably</li>
+                        <li>Use this as rough guideline only</li>
+                        <li>Each week, spend additional time practicing, memorizing vocabulary, and reviewing previous material</li>
+                        <li><strong>Best studying tip:</strong> Don't just review chapters in order. Start thinking about all sections right away and reinforce long-term learning by staggering the material</li>
+                    </ul>
+
+                    <h4>Time Off: Essential for Success</h4>
+                    <p>Take breaks during the week and at least one full day off per week, ideally from all professional obligations. Taking time off:</p>
+                    <ul>
+                        <li>Allows mental recharge</li>
+                        <li>Provides something to look forward to during the week</li>
+                        <li>Helps prevent burnout</li>
+                        <li>Enables more focused and productive studying</li>
+                    </ul>
+
+                    <h3>How to Study</h3>
+
+                    <h4>Break Content Into Manageable Goals</h4>
+                    <p>Instead of: "I want to increase my cumulative score by five points" (too big, abstract, difficult to measure)</p>
+                    
+                    <p>Try: "I will read one chapter each day this week" or "I will be able to recite all the digestive enzymes by Friday"</p>
+                    
+                    <p>These smaller goals are:</p>
+                    <ul>
+                        <li>Much less overwhelming</li>
+                        <li>Help break studying into manageable pieces</li>
+                        <li>Allow you to see progress and build toward bigger goals</li>
+                    </ul>
+
+                    <h4>Study Efficiently: Make the Most of Your Time</h4>
+                    <p><strong>Read Actively:</strong> Always take notes when reading and practicing. Don't just passively read this book. Instead:</p>
+                    <ul>
+                        <li>Use free margin spaces to jot down important ideas</li>
+                        <li>Draw diagrams</li>
+                        <li>Make charts as you read</li>
+                        <li>Active participation increases retention</li>
+                        <li>Makes rereading notes at a later date a great way to refresh memory</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4>🤔 Test Your Understanding</h4>
+                        <p>Frequently stop and ask yourself questions while reading:</p>
+                        <ul>
+                            <li>"What is the main point?"</li>
+                            <li>"How does this fit into the overall scheme of things?"</li>
+                            <li>"Could I thoroughly explain this to someone else?"</li>
+                        </ul>
+                        <p>By making connections and focusing on the grander scheme, you ensure you know the essential content AND prepare for the critical thinking required by the DAT.</p>
+                    </div>
+
+                    <h4>Watch Out for Familiarity Traps</h4>
+                    <p><strong>Warning:</strong> Familiarity does not equal knowledge or mastery</p>
+                    
+                    <p>After reviewing undergraduate science, you might recognize concepts, but this doesn't mean you actually know them or can apply them quickly. Do not assume that recognizing a concept means you can demonstrate the ability to reason based on ideas and concepts.</p>
+                    
+                    <p>Science questions are painted with a broad brush to test your general understanding. You won't just be drilled on facts and formulas - you'll need to demonstrate the ability to reason.</p>
+
+                    <h4>Focus on High-Yield Content First</h4>
+                    <p>If you have limited study time:</p>
+                    <ul>
+                        <li>Focus on biggest areas of opportunity first</li>
+                        <li>Use results from practice questions and tests to determine which areas need most attention</li>
+                        <li>Skim content where you're already demonstrating proficiency</li>
+                        <li>Pause to read more thoroughly when something looks unfamiliar or particularly difficult</li>
+                        <li>If confident with a chapter topic, start with Review Problems at the end</li>
+                        <li>If questions prove difficult, spend time reading/taking notes on that chapter or subsections</li>
+                    </ul>
+
+                    <h4>The Power of Review</h4>
+                    <p>Leave time to review practice questions and notes from previous chapters. Benefits of review:</p>
+                    <ul>
+                        <li>Brain rarely remembers anything it sees or does once</li>
+                        <li>When you carefully review notes or problems solved (and explanations), the process of retrieving that information reopens and reinforces connections in your brain</li>
+                        <li>Builds long-term retention and repeatable skill sets</li>
+                    </ul>
+
+                    <p><strong>Critical:</strong> Don't just push ahead to cover new material as quickly as possible. Failing to schedule ample review time throws away your greatest opportunity to improve performance.</p>
+
+                    <h4>Track Your Mistakes</h4>
+                    <p>While reviewing, note specific reasons why you missed questions or had to guess. Use a "Why I Missed It" (WIMI) sheet:</p>
+
+                    <table style="width:100%; border-collapse: collapse; margin: 20px 0;">
+                        <tr style="background: #f8f9fa;">
+                            <th style="border: 1px solid #dee2e6; padding: 10px;">Section</th>
+                            <th style="border: 1px solid #dee2e6; padding: 10px;">Q #</th>
+                            <th style="border: 1px solid #dee2e6; padding: 10px;">Topic/Type</th>
+                            <th style="border: 1px solid #dee2e6; padding: 10px;">Wrong Answer</th>
+                            <th style="border: 1px solid #dee2e6; padding: 10px;">Why I Missed It</th>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #dee2e6; padding: 10px;">Chemistry</td>
+                            <td style="border: 1px solid #dee2e6; padding: 10px;">42</td>
+                            <td style="border: 1px solid #dee2e6; padding: 10px;">Nuclear Chem.</td>
+                            <td style="border: 1px solid #dee2e6; padding: 10px;">Opposite</td>
+                            <td style="border: 1px solid #dee2e6; padding: 10px;">Didn't read "not" in question stem</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="border: 1px solid #dee2e6; padding: 10px;">Chemistry</td>
+                            <td style="border: 1px solid #dee2e6; padding: 10px;">47</td>
+                            <td style="border: 1px solid #dee2e6; padding: 10px;">K<sub>eq</sub></td>
+                            <td style="border: 1px solid #dee2e6; padding: 10px;">Miscalculation</td>
+                            <td style="border: 1px solid #dee2e6; padding: 10px;">Need to memorize Kaplan steps</td>
+                        </tr>
+                    </table>
+
+                    <p>Keep adding to WIMI sheet as you complete more practice. Periodically review to identify patterns, such as consistently missing questions in certain content areas or falling for same test-maker traps.</p>
+
+                    <h4>Adjust Your Study Plan</h4>
+                    <p>As you move through your DAT program, adjust your study plan based on:</p>
+                    <ul>
+                        <li>Available study time</li>
+                        <li>Results from practice questions</li>
+                        <li>Your strengths and weaknesses</li>
+                    </ul>
+                    <p>Keep addressing areas most important to your score, shifting focus as those areas change.</p>
+
+                    <h3>Where to Study</h3>
+
+                    <h4>The Home Study Challenge</h4>
+                    <p>Studying at home is many students' first choice, but several problems can arise:</p>
+                    <ul>
+                        <li>Easy access to distractions: family, roommates, books, TV, movies, food, internet, chores</li>
+                        <li>Studying is mentally draining - distractions become increasingly tempting escape routes</li>
+                        <li>Losing focus to distractions means losing time to return to concentration level (and time clearly not spent studying!)</li>
+                    </ul>
+
+                    <h4>The Library Solution</h4>
+                    <p><strong>Recommendation:</strong> Study at a library, quiet coffee shop, or similar location whenever possible</p>
+                    
+                    <p><strong>Benefits:</strong></p>
+                    <ul>
+                        <li>Eliminates many usual distractions</li>
+                        <li>Promotes efficient studying</li>
+                        <li>Can stay at library for 3 hours of effective studying and enjoy the rest of the day off from DAT</li>
+                    </ul>
+
+                    <h4>If You Must Study at Home</h4>
+                    <p>Consider ways to prevent distractions:</p>
+                    <ul>
+                        <li>Give copies of your schedule to family and friends</li>
+                        <li>Ask them not to interrupt study blocks</li>
+                        <li>Complete essential tasks before studying</li>
+                        <li>If Internet is a distraction, temporarily disable social media accounts</li>
+                        <li>Download browser extensions that block certain websites while studying</li>
+                        <li>Remove as many distractions as possible in advance</li>
+                    </ul>
+
+                    <h4>Additional Library Advantage</h4>
+                    <p>Library environments tend to be similar to Prometric testing centers:</p>
+                    <ul>
+                        <li>Quiet but not completely silent</li>
+                        <li>Not everyone will be taking DAT or start at same time</li>
+                        <li>While you're mid-section, others may be entering testing room, taking breaks, typing essays, or talking with proctors</li>
+                        <li>Practicing in this type of environment (vs. complete silence or with music at home) means you'll be less distracted in the actual testing center on Test Day</li>
+                    </ul>
+
+                    <h4>Make Practice Like Test Day</h4>
+                    <p>To make studying as realistic as possible:</p>
+                    <ul>
+                        <li>Don't have snacks or chew gum during intense 50-minute study blocks (not allowed on Test Day)</li>
+                        <li>Turn off music, television, and phone</li>
+                        <li>Practice on computer to simulate computer-based environment</li>
+                        <li>Complete practice questions using paper or noteboard sheets (not writing directly on printed materials, as you won't have that option on Test Day)</li>
+                        <li>Study at same time of day as your official test</li>
+                        <li>Get in habit of thinking about test at those times</li>
+                    </ul>
+
+                    <p><strong>Why this matters:</strong> Memory is tied to all your senses. The more test-like you make your studying environment, the easier it will be to recall information on Test Day.</p>
+
+                    <h3>Key Takeaways</h3>
+                    <div class="key-points">
+                        <ul>
+                            <li>Personalize studying to be as effective as possible for you individually</li>
+                            <li>Follow strict calendar with study blocks and breaks</li>
+                            <li>Make most of study blocks by focusing on opportunity areas while simulating testing environment</li>
+                            <li>Learn more at faster rate than otherwise possible</li>
+                            <li>Stick with efficient plan for effectively learning material needed to ace DAT</li>
+                            <li>You can do well the first time and not need to study for test again</li>
+                            <li><strong>Being committed now will definitely pay off in the end</strong></li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                section: 1,
+                sectionName: "DAT Strategies",
+                number: 3,
+                title: "Test Strategies",
+                available: false
+            },
+            
+            // Section II: Biology
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 4,
+                title: "Biology Strategies",
+                available: true,
+                summary: `
+                    <h2>Chapter 4: Biology Strategies</h2>
+                    
+                    <h3>Overview</h3>
+                    <p>The biology knowledge you need for the DAT encompasses a wide variety of topics including cell and molecular biology, diversity of life, vertebrate anatomy and physiology, developmental biology, genetics and evolution, and ecology and behavior. Mastering biology means not only memorizing vocabulary and facts but also learning to integrate your knowledge, make connections, and approach multiple-choice questions strategically.</p>
+
+                    <h3>The Survey of Natural Sciences</h3>
+                    <p>Biology content appears in the Survey of Natural Sciences section, which contains Biology, General Chemistry, and Organic Chemistry subtests. The Survey of Natural Sciences has a total of 100 questions that must be completed in 90 minutes:</p>
+                    <ul>
+                        <li>Questions 1-40 are always related to biology</li>
+                        <li>Questions 41-70 are always related to general chemistry</li>
+                        <li>Questions 71-100 are always related to organic chemistry</li>
+                    </ul>
+
+                    <p>The content in each subtest does overlap in some areas (such as chemical bonding, tested in both General Chemistry and Organic Chemistry), but the questions always remain in three discrete groups. You will receive separate scores for each subtest in addition to your cumulative Survey of Natural Sciences score.</p>
+
+                    <p><strong>Important Strategy:</strong> When you first begin studying for the Survey of Natural Sciences, it's generally best to treat the section as three separate tests and master each content area separately, except for topics that obviously overlap.</p>
+
+                    <h3>Survey of Natural Sciences Pacing</h3>
+                    <p>On Test Day, you can freely navigate among all 100 questions in the Survey of Natural Sciences section. Time is shared for all three subtests, giving you an average of 54 seconds per problem.</p>
+
+                    <div class="key-points">
+                        <h4>⏰ Kaplan Timing Guidelines for Survey of Natural Sciences</h4>
+                        <ul>
+                            <li><strong>Biology:</strong> 20 minutes (30 seconds per question)</li>
+                            <li><strong>General Chemistry:</strong> 37.5 minutes (75 seconds per question)</li>
+                            <li><strong>Organic Chemistry:</strong> 30 minutes (60 seconds per question)</li>
+                            <li><strong>Review Marked Questions:</strong> 2.5 minutes</li>
+                            <li><strong>Total:</strong> 90 minutes</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Why these times?</strong> Biology questions are mostly fact-based and require few calculations, so spend 30 seconds or less on each to finish within 20 minutes. General Chemistry involves many calculations and requires more scratch work, so average 75 seconds per question for 37.5 minutes total. Organic Chemistry falls in the middle - some questions involve drawing reactions or complex figures while others require just naming or identifying molecules - so 60 seconds per question gives you 30 minutes.</p>
+
+                    <p>Following these guidelines breaks down the Survey of Natural Sciences into more reasonable pieces and gives you a realistic sense of progression through the section. If you stick to the overall average of 54 seconds per question, you'll also have 2.5 minutes at the end to review any marked questions that involved lengthy calculations or would take too long to answer on your first pass.</p>
+
+                    <h3>Biology Question Strategy</h3>
+                    
+                    <h4>Stop-Think-Predict-Match Strategy</h4>
+                    <p>Kaplan's Stop-Think-Predict-Match strategy is useful for all test sections and especially helpful for the Survey of Natural Sciences due to limited time per question. Before spending significant time on any question:</p>
+
+                    <ol>
+                        <li><strong>Stop:</strong> Consider what content area is being tested and whether you want to attempt it right away or mark it for later</li>
+                        <li><strong>Think:</strong> About what is being asked by carefully reading and paraphrasing the question stem</li>
+                        <li><strong>Predict:</strong> Recall any pertinent outside information and apply that to the question to predict the answer</li>
+                        <li><strong>Match:</strong> Only when you have a strong prediction should you read the answer choices and find a match to your prediction</li>
+                    </ol>
+
+                    <p><strong>Critical for Biology:</strong> Not reading the answer choices in advance is especially important for the Biology subtest because it contains many questions with lengthy trap answer choices that initially seem correct. Each question is worth the same points, so answer the easiest and fastest questions first to ensure you've earned as many points as possible before attempting the most difficult and time-consuming problems.</p>
+
+                    <h3>Studying Biology Content</h3>
+                    
+                    <h4>From Memorization to Integration</h4>
+                    <p>In the past, most Biology questions on the DAT were based heavily on assessing test takers' memories of discrete biological facts with a particular focus on the molecular basis of life. However, through slight changes to specific content being tested, test makers are moving away from that reductionist viewpoint and toward an integrative approach that focuses on biological systems as wholes, including the complex interactions within them.</p>
+
+                    <p><strong>What this means:</strong> The test rewards both breadth of knowledge and the ability to make connections. You'll still need to memorize a wide range of biology facts, but you'll also need to understand how those pieces work together.</p>
+
+                    <h4>Using Multiple Study Methods</h4>
+                    <p>To learn this wide range of material effectively:</p>
+                    <ul>
+                        <li>Use diverse study methods while preparing</li>
+                        <li>The following chapters contain the biology content you need for Test Day</li>
+                        <li>You may still see questions about content that doesn't look familiar at first</li>
+                        <li>This won't be a problem - you'll be able to figure out the answers to those types of questions using critical thinking</li>
+                        <li>Bring different ideas together to determine correct answers and eliminate impossible choices</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4>💡 Example: Using Context Clues</h4>
+                        <p>You may see a question about a particular enzyme you didn't study, but you can use information in the question about where it is produced and your knowledge of other molecules with similar names to find the correct answer.</p>
+                        <p><em>Example:</em> If a question asks about carboxypeptidase formed in the pancreas but you can't remember its function, you can infer that coming from the pancreas means it acts in the small intestine. Since "peptid" refers to peptide bonds, carboxypeptidase must help digest proteins.</p>
+                    </div>
+
+                    <h4>Study Resources</h4>
+                    <p>To ensure the facts you need come readily to mind:</p>
+                    <ul>
+                        <li>Supplement your reading by memorizing flashcards</li>
+                        <li>Use the science study sheets at the end of this book (contain most important content for Test Day)</li>
+                        <li>Once you have the basics down, use practice questions to evaluate your knowledge in a test-like setting</li>
+                        <li>Remember to spend plenty of time reviewing the explanations for every question</li>
+                        <li>Carefully evaluating why you answered correctly or incorrectly allows you to apply concepts to any similar questions in the future</li>
+                    </ul>
+
+                    <h4>Focus on Connections</h4>
+                    <p>No matter how you're studying, don't neglect to keep a broad focus on the interactions within and among biological systems. It's important to know that:</p>
+                    <ul>
+                        <li>Aldosterone is produced by the adrenal cortex</li>
+                        <li>It increases salt reabsorption in the nephrons</li>
+                    </ul>
+                    
+                    <p><strong>But it's even more valuable to realize that:</strong> Damage to the adrenal glands (in the exocrine system) can cause low blood pressure (in the circulatory system). By making these connections, you'll not only be prepared to answer challenging integrative questions on Test Day, but you'll also ensure you have a solid knowledge of the basics. Even if you come from a strong biology background, many of the other test takers do as well, and you might not be very familiar with every topic tested. It's important to have very thorough knowledge to earn a higher score than your competition.</p>
+                `
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 5,
+                title: "Cellular Biology",
+                available: true,
+                summary: `
+                    <h2>Chapter 5: Cellular Biology</h2>
+                    
+                    <h3>Overview</h3>
+                    <p>The cell is the fundamental unit of all living things. Every function in biology involves a process that occurs within cells or at the interface between cells. Therefore, to understand biology, you need to appreciate the structure and function of different parts of the cell.</p>
+
+                    <h3>Cell Theory and Structure</h3>
+                    
+                    <h4>Cell Theory</h4>
+                    <p>The cell was not discovered or studied in detail until the development of the microscope in the 17th century. Since then, much more has been learned, and a unifying theory known as the Cell Theory has been proposed. The Cell Theory may be summarized as follows:</p>
+                    <ul>
+                        <li>All living things are composed of cells</li>
+                        <li>The cell is the basic functional unit of life</li>
+                        <li>The chemical reactions of life take place inside the cell</li>
+                        <li>Cells arise only from pre-existing cells</li>
+                        <li>Cells carry genetic information in the form of DNA. This genetic material is passed from parent cell to daughter cell</li>
+                    </ul>
+
+                    <h4>Cell Structure</h4>
+                    <p>The components of the cell are specialized in their structure and function. These components, or <strong>organelles</strong>, include the nucleus, ribosomes, endoplasmic reticulum, Golgi apparatus, vesicles, vacuoles, lysosomes, mitochondria, chloroplasts, and centrioles.</p>
+
+                    <h4>Six Kingdoms of Life</h4>
+                    <p>There are millions of species of "living things" that can be divided into six kingdoms: <strong>Bacteria, Archaea, Protista, Fungi, Plantae, and Animalia</strong>. Within these six kingdoms are two major types of cells: <strong>prokaryotic</strong> and <strong>eukaryotic</strong>.</p>
+                    
+                    <p>The word prokaryote means "before nucleus," and prokaryotic cells lack membrane-bound nuclei and in fact any membrane-bound organelles. That means the main internal components of prokaryotic cells are ribosomes and genetic material. Note that scientists formerly divided life into only five kingdoms but recently separated the kingdom of Monera (Prokaryota) into Bacteria and Archaea due to differing evolutionary origins.</p>
+
+                    <h3>Major Cell Organelles</h3>
+
+                    <h4>Cell Membrane</h4>
+                    <p>The <strong>cell membrane (plasma membrane)</strong> encloses the cell and exhibits selective permeability; it regulates the passage of materials into and out of the cell. According to the generally accepted <strong>fluid mosaic model</strong>, the cell membrane consists of a phospholipid bilayer with proteins embedded throughout. The lipids and many of the proteins can move freely within the membrane.</p>
+
+                    <p><strong>Phospholipid Bilayer Structure:</strong> The phospholipid bilayer has a specific structure that forms spontaneously. Phospholipid molecules are arranged such that the long, nonpolar, hydrophobic, "fatty" chains of carbon and hydrogen face each other, with the phosphorus-containing, polar, hydrophilic heads facing outward. The hydrophilic heads face the watery regions inside and outside the cell, while the hydrophobic tails face each other in a water-free region.</p>
+
+                    <p><strong>Permeability:</strong> As a result of its lipid bilayer structure, a plasma membrane is readily permeable to both small, nonpolar, hydrophobic molecules (such as oxygen) and small polar molecules (such as water). Small charged particles are usually able to cross the membrane through protein channels. However, charged ions and larger charged molecules cross the membrane with the assistance of carrier proteins.</p>
+
+                    <h4>Nucleus</h4>
+                    <p>The nucleus controls the activities of the cell, including cell division. It is surrounded by a nuclear membrane. The nucleus contains DNA, which is complexed with structural proteins called <strong>histones</strong> to form <strong>chromosomes</strong>. DNA winds around histones to make it more compact, and these histones are also involved in regulation of gene transcription.</p>
+                    
+                    <p>The <strong>nucleolus</strong> is a dense structure in the nucleus where <strong>ribosomal RNA (rRNA)</strong> synthesis occurs (ribosomal RNA is necessary for protein synthesis at the ribosome).</p>
+
+                    <h4>Ribosome</h4>
+                    <p>Ribosomes are the sites of protein production and are synthesized by the nucleolus. Free ribosomes are found in the cytoplasm, whereas bound ribosomes line the outer membrane of the endoplasmic reticulum.</p>
+
+                    <h4>Endoplasmic Reticulum</h4>
+                    <p>The endoplasmic reticulum (ER) is a network of membrane-enclosed spaces involved in the transport of materials throughout the cell, particularly those materials destined to be secreted by the cell. There are two kinds of endoplasmic reticulum: rough ER and smooth ER.</p>
+                    
+                    <ul>
+                        <li><strong>Rough ER</strong> contains ribosomes (which gives it a "rough" appearance under microscopy) and plays an important role in the production of proteins</li>
+                        <li><strong>Smooth ER</strong> does not contain ribosomes and so is not involved with protein synthesis but instead is involved with metabolism and the production of lipids</li>
+                    </ul>
+
+                    <h4>Golgi Apparatus</h4>
+                    <p>The Golgi apparatus receives vesicles and their contents from the smooth ER and then modifies them (via processes such as glycosylation), repackages them into vesicles, and distributes them to the cell surface for exocytosis.</p>
+
+                    <h4>Mitochondria</h4>
+                    <p>Mitochondria are the sites of aerobic respiration within the cell and hence the suppliers of energy, especially in the form of adenosine triphosphate (ATP). Each mitochondrion is composed of an outer and inner phospholipid bilayer.</p>
+
+                    <h4>Cytoplasm</h4>
+                    <p>Most of the cell's metabolic activity occurs in the cytoplasm, which includes the <strong>cytosol</strong> (the cellular fluid contained within the cell membrane) and all the organelles of the cell. Transport within the cytoplasm occurs by <strong>cyclosis</strong> (streaming movement within the cell).</p>
+
+                    <h4>Vacuoles/Vesicles</h4>
+                    <p>Vacuoles and vesicles are membrane-bound sacs involved in the transport and storage of materials that are ingested, secreted, processed, or digested by the cell. Vacuoles are larger than vesicles and are more likely to be found in plant than in animal cells.</p>
+
+                    <h4>Centrioles</h4>
+                    <p>Centrioles are composed of microtubules and are involved in spindle organization during cell division. They are not bound by a membrane. Animal cells usually have a pair of centrioles oriented at right angles to each other that lie in a region called the centrosome. The centrosome organizes microtubules and helps regulate the progression of the cell cycle. Plant cells do not contain centrioles.</p>
+
+                    <h4>Lysosomes</h4>
+                    <p>Lysosomes are membrane-bound vesicles that contain <strong>hydrolytic enzymes</strong> involved in intracellular digestion. Lysosomes break down material ingested by the cell. An injured or dying cell may self-destruct by rupturing the lysosome membrane and releasing its hydrolytic enzymes; this process is called <strong>autolysis</strong>.</p>
+
+                    <h4>Cytoskeleton</h4>
+                    <p>The cytoskeleton supports the cell, maintains its shape, and aids in cell motility. It is composed of microtubules, microfilaments, and intermediate filaments.</p>
+
+                    <p><strong>Microtubules</strong> are hollow rods made up of polymerized tubulin that radiate throughout the cell and provide it with support. Microtubules provide a framework for organelle movement within the cell. Centrioles, which direct the separation of chromosomes during cell division, are composed of microtubules. <strong>Cilia</strong> and <strong>flagella</strong> are specialized arrangements of microtubules that extend from certain cells and are involved in cell motility and cytoplasmic movement.</p>
+
+                    <p><strong>Microfilaments</strong> are solid rods of actin, which are important in cell movement as well as support. Muscle contraction, for example, is based on the interaction of actin with myosin. Microfilaments move materials across the plasma membrane, for instance, in the contraction phase of cell division and in amoeboid movement.</p>
+
+                    <h3>Cellular Transport</h3>
+                    <p>Substances can move into and out of cells in various ways. Some methods occur passively, without energy, whereas others are active and require energy expenditure (via hydrolysis of ATP).</p>
+
+                    <h4>Simple Diffusion</h4>
+                    <p>Simple diffusion is the net movement of dissolved particles down their concentration gradients—from a region of higher concentration to a region of lower concentration. This is a passive process that requires no external source of energy.</p>
+
+                    <h4>Osmosis</h4>
+                    <p><strong>Osmosis</strong> is the simple diffusion of water from a region of lower solute concentration to a region of higher solute concentration. When the cytoplasm of a cell has a lower solute concentration than the extracellular medium, the medium is said to be <strong>hypertonic</strong> to the cell, and water will flow out of the cell into the surrounding medium. This process, also called <strong>plasmolysis</strong>, will cause the cell to shrivel.</p>
+
+                    <p>If the extracellular environment is less concentrated than the cytoplasm of the cell, the extracellular medium is said to be <strong>hypotonic</strong> and water will flow into the cell, causing it to swell and <strong>lyse</strong> (burst). For example, red blood cells will burst if placed in distilled water. Freshwater protozoa have contractile vacuoles to pump out excess water and prevent bursting.</p>
+
+                    <p>If the extracellular environment has the same concentration of solutes as the cell cytoplasm, the cell is said to be <strong>isotonic</strong> to the environment, and water will move back and forth in equal amounts across the cell membrane.</p>
+
+                    <h4>Facilitated Diffusion</h4>
+                    <p>Facilitated diffusion (passive transport) is the net movement of dissolved particles down their concentration gradient through special channels or carrier proteins in the cell membrane. This process, like simple diffusion, does not require energy.</p>
+
+                    <h4>Active Transport</h4>
+                    <p>Active transport is the net movement of dissolved particles against their concentration gradients with the help of transport proteins. Unlike diffusion, active transport requires energy. These carrier molecules or transport proteins aid in the regulation of the cell's internal content of ions and large molecules. The passage of specific ions and molecules is facilitated by these carrier molecules, which include the following:</p>
+                    <ul>
+                        <li><strong>Symporters:</strong> move two or more ions or molecules in the same direction across the membrane</li>
+                        <li><strong>Antiporters:</strong> exchange one or more ions (or molecules) for another ion or molecule across the membrane</li>
+                        <li><strong>Pumps:</strong> energy-dependent carriers (require ATP); e.g., sodium-potassium pump</li>
+                    </ul>
+
+                    <h4>Endocytosis</h4>
+                    <p>Endocytosis is a process in which the cell membrane invaginates, forming a vesicle that contains extracellular medium. This allows the cell to bring large volumes of extracellular material inside the cell. <strong>Pinocytosis</strong> is the ingestion of fluids or small particles, and <strong>phagocytosis</strong> is the engulfing of large particles. Particles may bind to receptors on the cell membrane before being engulfed.</p>
+
+                    <h4>Exocytosis</h4>
+                    <p>In exocytosis, a vesicle within the cell fuses with the cell membrane and releases a large volume of contents to the outside. Fusion of the vesicle with the cell membrane can play an important role in cell growth and intercellular signaling. For example, neurotransmitters, which act as signals to neighboring cells, are often released from neurons in this manner. Note that in both endocytosis and exocytosis, material never actually passes through the cell membrane.</p>
+
+                    <h4>Intracellular Circulation</h4>
+                    <p>Materials move about within a cell in a number of ways. Some examples include:</p>
+                    <ul>
+                        <li><strong>Brownian movement:</strong> Kinetic energy spreads small suspended particles throughout the cytoplasm of the cell</li>
+                        <li><strong>Cyclosis or streaming:</strong> The circular motion of cytoplasm around the cell transports molecules</li>
+                        <li><strong>Endoplasmic reticulum:</strong> The ER forms a network of channels throughout the cytoplasm and provides a direct continuous passageway from the plasma membrane to the nuclear membrane</li>
+                    </ul>
+
+                    <h4>Extracellular Circulation</h4>
+                    <p>A number of systems deal with the movement of materials on a larger scale through the body of an organism. Examples include:</p>
+                    <ul>
+                        <li><strong>Diffusion:</strong> If cells are in direct or close contact with the external environment, diffusion can serve as a sufficient means of transport for food and oxygen from the environment to the cells. In larger, more complex animals, diffusion is important for the transport of materials between cells and the interstitial fluid that bathes the cells</li>
+                        <li><strong>Circulatory system:</strong> Complex animals, whose cells are too far from the external environment to transport materials by diffusion, require a circulatory system. It generally includes vessels to transport fluid and a pump to drive the circulation</li>
+                    </ul>
+
+                    <h3>Cell Division</h3>
+                    <p>Cell division is the process by which a cell doubles its organelles and cytoplasm, replicates its DNA, and then divides in two. For <strong>unicellular organisms</strong>, cell division is a means of reproduction, whereas for <strong>multicellular organisms</strong>, it is a method of growth, development, and replacement of worn-out cells. Cell division can follow two different courses, mitosis or meiosis, but each is preceded by interphase. The entire series of events leading to cellular replication constitutes the cell cycle.</p>
+
+                    <h4>Interphase</h4>
+                    <p>Interphase is a period of growth and chromosome replication. A cell normally spends at least 90 percent of its life in interphase. During this period, the cell performs its normal cellular functions, and each chromosome is replicated so that during division a complete copy of the genome can be distributed to both daughter cells. After replication, the chromosomes consist of two identical <strong>sister chromatids</strong> held together at a central region called the <strong>centromere</strong>. During interphase the individual chromosomes are not visible; the DNA is instead uncoiled and called <strong>chromatin</strong>.</p>
+
+                    <p>Interphase consists of the following three parts:</p>
+                    <ol>
+                        <li><strong>G1:</strong> This phase initiates interphase. It is described as the active growth phase and can vary in length. The cell increases in size and synthesizes proteins. The length of the G1 phase determines the length of the entire cell cycle</li>
+                        <li><strong>S:</strong> This is the period of DNA synthesis</li>
+                        <li><strong>G2:</strong> The cell prepares to divide in G2. It grows and synthesizes proteins</li>
+                    </ol>
+
+                    <p>The last phase of the cell cycle is the M phase. During M phase mitosis or meiosis occurs, generally resulting in either two identical or four non-identical daughter cells.</p>
+
+                    <h4>Mitosis</h4>
+                    <p>Mitosis is the division and distribution of the cell's DNA to its two daughter cells such that each cell receives a complete copy of the original genome. This type of cell division takes place in somatic cells (as opposed to gametes). Nuclear division (<strong>karyokinesis</strong>) is followed by cell division (<strong>cytokinesis</strong>).</p>
+
+                    <p><strong>Mitosis Phases:</strong></p>
+
+                    <p><strong>Prophase:</strong> During prophase, the chromosomes condense and the centriole pairs (in animals) separate and move toward the opposite poles of the cell. The spindle apparatus forms between them and the nuclear membrane dissolves, allowing the spindle fibers to interact with the chromosomes.</p>
+
+                    <p><strong>Metaphase:</strong> The centriole pairs are now at opposite poles of the cell. The fibers of the spindle apparatus attach to each chromatid at its corresponding <strong>kinetochore</strong>, a protein location on the centromere. The spindle fibers align the chromosomes at the center of the cell (equator), forming the <strong>metaphase plate</strong>.</p>
+
+                    <p><strong>Anaphase:</strong> The centromeres split so that each chromatid has its own distinct centromere, thus allowing sister chromatids to separate. The sister chromatids are pulled toward the opposite poles of the cell by the shortening of the spindle fibers. Spindle fibers are composed of microtubules.</p>
+
+                    <p><strong>Telophase:</strong> The spindle apparatus disappears. A nuclear membrane forms around each set of newly formed chromosomes. Thus, each nucleus contains the same number of chromosomes (the <strong>diploid</strong> number, 2N) as the original or parent nucleus. The chromosomes uncoil, resuming their interphase form.</p>
+
+                    <p><strong>Cytokinesis:</strong> Near the end of telophase the cytoplasm divides into two daughter cells, each with a complete nucleus and its own set of organelles. In animal cells, a <strong>cleavage furrow</strong> forms, and the cell membrane indents along the equator of the cell, eventually pinching through the cell and separating the two nuclei. In plant cells a <strong>cell plate</strong> forms between the two nuclei, effectively splitting the plant cell in half and allowing the cell to divide.</p>
+
+                    <h4>Meiosis</h4>
+                    <p>Sexual reproduction differs from asexual reproduction in that there are two parents involved. Sexual reproduction occurs via the fusion of two gametes—specialized sex cells produced by each parent. Meiosis is the process by which these sex cells are produced. Meiosis is similar to mitosis in that a cell duplicates its chromosomes before undergoing the process. However, whereas mitosis preserves the diploid number of the cell, meiosis produces <strong>haploid</strong> (1N) cells, halving the number of chromosomes. Meiosis involves two divisions of <strong>primary sex cells</strong>, resulting in four haploid cells called <strong>gametes</strong>.</p>
+
+                    <p><strong>Interphase:</strong> As in mitosis, the parent cell's chromosomes are replicated during interphase, resulting in the 2N number of sister chromatids.</p>
+
+                    <p><strong>First Meiotic Division:</strong></p>
+
+                    <p>The first division produces two intermediate daughter cells with N chromosomes and sister chromatids.</p>
+
+                    <p><strong>Prophase I:</strong> The chromatin condenses into chromosomes, the spindle apparatus forms, and the nucleoli and nuclear membrane disappear. Homologous chromosomes (chromosomes that code for the same traits, one inherited from each parent) come together and intertwine in a process called <strong>synapsis</strong>. Since at this stage each chromosome consists of two sister chromatids, each synaptic pair of homologous chromosomes contains four chromatids and is therefore often called a <strong>tetrad</strong>. Sometimes chromatids of homologous chromosomes break at corresponding points and exchange equivalent pieces of DNA; this process is called <strong>crossing over</strong>. The points of contact between these homologous chromosomes where crossing over can occur are called chiasmata. Note that crossing over occurs between homologous chromosomes and not between sister chromatids of the same chromosome (the latter are identical, so crossing over would not produce any genetic variation). The chromatids involved are left with an altered but complete set of genes. Recombination among chromosomes results in increased genetic diversity within a species. Note that the two pairs of sister chromatids are no longer identical after recombination has occurred.</p>
+
+                    <p><strong>Metaphase I:</strong> Homologous pairs (tetrads) align at the equatorial plane and each pair attaches to a separate spindle fiber at the kinetochore.</p>
+
+                    <p><strong>Anaphase I:</strong> The homologous pairs separate and are pulled to opposite poles of the cell. This process is called <strong>disjunction</strong> and it accounts for a fundamental Mendelian law. During disjunction, each chromosome of paternal origin separates (or disjoins) from its homologue of maternal origin, and either chromosome can end up in either daughter cell. Thus, the distribution of homologous chromosomes to the two intermediate daughter cells is random with respect to parental origin. Each daughter cell will have a unique pool of genes from a random mixture of maternal and paternal origin.</p>
+
+                    <p><strong>Nondisjunction</strong> occurs when cells do not separate appropriately during meiosis. This results in the daughter cells having an incorrect number of chromosomes and is discussed in greater detail in Chapter 15.</p>
+
+                    <p><strong>Telophase I:</strong> A nuclear membrane forms around each new nucleus. At this point, each chromosome still consists of sister chromatids joined at the centromere.</p>
+
+                    <p><strong>Second Meiotic Division:</strong></p>
+
+                    <p>This second division is very similar to mitosis, except that meiosis II is not preceded by chromosomal replication. The chromosomes align at the equator, separate and move to opposite poles, and are surrounded by a re-formed nuclear membrane. The new cells have the haploid number of chromosomes. Note that, in women, only one of these daughter cells becomes a functional gamete; the other two or three cells are destroyed by the body.</p>
+                `
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 6,
+                title: "DNA and RNA",
+                available: true,
+                summary: `
+                    <h2>Chapter 6: DNA and RNA</h2>
+                    
+                    <h3>Overview</h3>
+                    <p>Genes are composed of <strong>DNA (deoxyribonucleic acid)</strong>, which contains information coded in the sequence of its base pairs. This information can be transcribed into <strong>RNA (ribonucleic acid)</strong>, which is then translated into a sequence of amino acids called a <strong>protein</strong>. Therefore, the DNA sequence is essentially a blueprint for protein synthesis. These proteins regulate all life functions. DNA is also able to <strong>self-replicate</strong>, an essential step in cell division and therefore for cell (and organism) reproduction.</p>
+
+                    <h3>Deoxyribonucleic Acid (DNA)</h3>
+                    <p>Deoxyribonucleic acid (DNA) is the basis for heredity. Its ability to self-replicate makes sure that the coded DNA sequence will be passed on to future generations. This concept, along with the sequences of events described above, is the <strong>central dogma</strong> of molecular genetics. DNA is <strong>mutable</strong> and can be altered under certain conditions. These changes alter the proteins produced and therefore the organism's characteristics. Changes in DNA are usually stable and are passed down from generation to generation. This provides the basis for evolution.</p>
+
+                    <div class="key-points">
+                        <h4>🧬 The Central Dogma of Molecular Genetics</h4>
+                        <p style="text-align: center; font-size: 1.1em; margin: 20px 0;">
+                            DNA → <em>(self-replication)</em> → DNA<br>
+                            ↓<br>
+                            <em>(transcription)</em><br>
+                            ↓<br>
+                            RNA<br>
+                            ↓<br>
+                            <em>(translation)</em><br>
+                            ↓<br>
+                            Proteins
+                        </p>
+                    </div>
+
+                    <p class="pending-notice" style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                        <strong>📚 More Content Coming Soon!</strong><br>
+                        This chapter continues with detailed information about DNA structure, replication, transcription, translation, and RNA. Upload the next section to see the complete summary.
+                    </p>
+                `
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 7,
+                title: "Metabolism",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 8,
+                title: "Genetics",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 9,
+                title: "Evolution",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 10,
+                title: "Integumentary and Immunological Systems",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 11,
+                title: "Nervous System",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 12,
+                title: "Muscular and Skeletal Systems",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 13,
+                title: "Circulatory and Respiratory Systems",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 14,
+                title: "Digestive System",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 15,
+                title: "Urinary System",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 16,
+                title: "Endocrine System",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 17,
+                title: "Reproductive System",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 18,
+                title: "Developmental Biology",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 19,
+                title: "Animal Behavior",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 20,
+                title: "Ecology",
+                available: false
+            },
+            {
+                section: 2,
+                sectionName: "Biology",
+                number: 21,
+                title: "Taxonomy",
+                available: false
+            },
+            
+            // Section III: General Chemistry
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 22,
+                title: "General Chemistry Strategies",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 23,
+                title: "Laboratory Techniques",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 24,
+                title: "Atomic and Molecular Structure",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 25,
+                title: "Periodic Properties",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 26,
+                title: "Chemical Bonding",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 27,
+                title: "Stoichiometry",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 28,
+                title: "Solutions",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 29,
+                title: "Reaction Types",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 30,
+                title: "Electrochemistry",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 31,
+                title: "Chemical Kinetics",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 32,
+                title: "Thermochemistry",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 33,
+                title: "Chemical Equilibria",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 34,
+                title: "Liquids and Solids",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 35,
+                title: "Gases",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 36,
+                title: "Acids and Bases",
+                available: false
+            },
+            {
+                section: 3,
+                sectionName: "General Chemistry",
+                number: 37,
+                title: "Nuclear Reactions",
+                available: false
+            },
+            
+            // Section IV: Organic Chemistry
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 38,
+                title: "Organic Chemistry Strategies",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 39,
+                title: "Nomenclature",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 40,
+                title: "Isomers",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 41,
+                title: "Bonding",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 42,
+                title: "Alkanes",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 43,
+                title: "Alkenes and Alkynes",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 44,
+                title: "Aromatic Compounds",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 45,
+                title: "Alcohols and Ethers",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 46,
+                title: "Aldehydes and Ketones",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 47,
+                title: "Carboxylic Acids",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 48,
+                title: "Carboxylic Acid Derivatives",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 49,
+                title: "Amines",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 50,
+                title: "Spectroscopy",
+                available: false
+            },
+            {
+                section: 4,
+                sectionName: "Organic Chemistry",
+                number: 51,
+                title: "Separation",
+                available: false
+            },
+            
+            // Section V: Reading Comprehension
+            {
+                section: 5,
+                sectionName: "Reading Comprehension",
+                number: 52,
+                title: "Reading Critically",
+                available: false
+            },
+            {
+                section: 5,
+                sectionName: "Reading Comprehension",
+                number: 53,
+                title: "Question Types",
+                available: false
+            },
+            {
+                section: 5,
+                sectionName: "Reading Comprehension",
+                number: 54,
+                title: "Reading Comprehension Practice",
+                available: false
+            },
+            
+            // Section VI: Quantitative Reasoning
+            {
+                section: 6,
+                sectionName: "Quantitative Reasoning",
+                number: 55,
+                title: "Quantitative Strategies",
+                available: false
+            },
+            {
+                section: 6,
+                sectionName: "Quantitative Reasoning",
+                number: 56,
+                title: "Numerical Calculations and Conversions",
+                available: false
+            },
+            {
+                section: 6,
+                sectionName: "Quantitative Reasoning",
+                number: 57,
+                title: "Algebra",
+                available: false
+            },
+            {
+                section: 6,
+                sectionName: "Quantitative Reasoning",
+                number: 58,
+                title: "Probability and Statistics",
+                available: false
+            },
+            {
+                section: 6,
+                sectionName: "Quantitative Reasoning",
+                number: 59,
+                title: "Plane Geometry",
+                available: false
+            },
+            {
+                section: 6,
+                sectionName: "Quantitative Reasoning",
+                number: 60,
+                title: "Solid Geometry",
+                available: false
+            },
+            {
+                section: 6,
+                sectionName: "Quantitative Reasoning",
+                number: 61,
+                title: "Coordinate Geometry",
+                available: false
+            },
+            {
+                section: 6,
+                sectionName: "Quantitative Reasoning",
+                number: 62,
+                title: "Trigonometry",
+                available: false
+            },
+            
+            // Section VII: Perceptual Ability
+            {
+                section: 7,
+                sectionName: "Perceptual Ability",
+                number: 63,
+                title: "Perceptual Ability Strategies",
+                available: false
+            },
+            {
+                section: 7,
+                sectionName: "Perceptual Ability",
+                number: 64,
+                title: "Perceptual Ability Practice Questions",
+                available: false
+            }
+        ];
+
+        let currentSection = 'all';
+        let currentChapter = null;
+
+        function filterSection(section) {
+            currentSection = section;
+            
+            // Update nav button states
+            const navButtons = document.querySelectorAll('.nav-sections button');
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderChapterList();
+        }
+
+        function renderChapterList() {
+            const chapterList = document.getElementById('chapterList');
+            const filteredChapters = currentSection === 'all' 
+                ? chapters 
+                : chapters.filter(ch => ch.section === currentSection);
+            
+            chapterList.innerHTML = filteredChapters.map(chapter => `
+                <div class="chapter-item ${!chapter.available ? 'pending' : ''} ${currentChapter?.number === chapter.number ? 'active' : ''}" 
+                     onclick="showChapter(${chapter.number})">
+                    <div class="chapter-number">Chapter ${chapter.number}</div>
+                    <div class="chapter-title">${chapter.title}</div>
+                    ${!chapter.available ? '<div style="font-size:0.8em; margin-top:3px;">📋 Coming Soon</div>' : ''}
+                </div>
+            `).join('');
+        }
+
+        function showChapter(chapterNumber) {
+            const chapter = chapters.find(ch => ch.number === chapterNumber);
+            currentChapter = chapter;
+            
+            const mainContent = document.getElementById('mainContent');
+            
+            if (chapter.available) {
+                mainContent.innerHTML = chapter.summary;
+            } else {
+                mainContent.innerHTML = `
+                    <h2>Chapter ${chapter.number}: ${chapter.title}</h2>
+                    <div class="pending-notice">
+                        <h3>📚 Content Coming Soon</h3>
+                        <p>This chapter summary will be available once you upload the corresponding section of the book.</p>
+                        <p><strong>Section:</strong> ${chapter.sectionName}</p>
+                        <p><strong>Chapter:</strong> ${chapter.number} - ${chapter.title}</p>
+                    </div>
+                `;
+            }
+            
+            renderChapterList();
+            
+            // Scroll to top of content
+            mainContent.scrollTop = 0;
+        }
+
+        // Initialize
+        renderChapterList();
+        showChapter(1);
+    </script>
+</body>
+</html>
